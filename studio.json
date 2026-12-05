@@ -1,0 +1,215 @@
+{
+  "brand": {
+    "name": "Lord of Lu",
+    "tagline": "Estudio de Tatuajes",
+    "city": "Novelda",
+    "neighborhood": "Alicante",
+    "year": "2026"
+  },
+  "seo": {
+    "title": "LORD OF LU — Estudio de Tatuajes en Novelda (Alicante)",
+    "description": "Estudio de tatuajes en Novelda, Alicante. Especialistas en Realismo, Blackwork, Fine Line, Anime y diseños personalizados bajo protocolo sanitario homologado."
+  },
+  "contact": {
+    "whatsapp": "34644714458",
+    "phone_display": "+34 644 714 458",
+    "instagram_handle": "lord.of.lu",
+    "instagram_url": "https://www.instagram.com/lord.of.lu/",
+    "address": "Carrer Carles I · 03660 Novelda, Alicante",
+    "schedule": "Lunes a Sábado · 10:00 a 20:00 (con cita previa)",
+    "maps_query": "Lord of Lu Tattoo Studio, Carrer Carles I, Novelda, Alicante",
+    "whatsapp_default_msg": "Hola Lord of Lu, quiero pedir presupuesto para un tatuaje."
+  },
+  "legal": {
+    "company_name": "Lord of Lu Tattoo Studio",
+    "legal_address": "Carrer Carles I, 03660 Novelda, Alicante, España",
+    "health_registry_region": "Comunitat Valenciana",
+    "nif_cif": "",
+    "email": ""
+  },
+  "images": {
+    "hero_desktop": "assets/images/homedesktop.png",
+    "hero_mobile": "assets/images/homemobile.png",
+    "studio_space": "assets/images/studio-space.jpg"
+  },
+  "works_section": {
+    "statement_html": "Piezas reales <span>sin filtros ni retoques.</span> Tinta sólida, trazo preciso y detalle honesto <span>en nuestra piel.</span>",
+    "items": [
+      {
+        "image": "assets/images/tattoo-01.jpg",
+        "alt": "Tatuaje de realismo en grises de Zeus, guerrero espartano y Coliseo en pierna",
+        "title": "Zeus y espartano",
+        "category": "realismo",
+        "artist": "Lord of Lu",
+        "style_label": "Realismo · 6h sesión",
+        "year": "2025",
+        "caption": "REALISMO / LORD OF LU · PIERNA · SESIÓN DE 6 HORAS — MITOLOGÍA CLÁSICA EN NEGRO Y GRIS"
+      },
+      {
+        "image": "assets/images/tattoo-02.jpg",
+        "alt": "Tatuaje blackwork estilo anime de la estatua de Solo Leveling en mano",
+        "title": "Estatua Solo Leveling",
+        "category": "blackwork",
+        "artist": "Lord of Lu",
+        "style_label": "Blackwork · Anime",
+        "year": "2025",
+        "caption": "BLACKWORK / LORD OF LU · MANO · ANIME Y GRABADO — CONTRASTE SÓLIDO Y TRAZO EXPRESIVO"
+      },
+      {
+        "image": "assets/images/tattoo-03.jpg",
+        "alt": "Tatuaje fine line de fénix con espada, flores y sol rojo en brazo",
+        "title": "Fénix y espada",
+        "category": "fineline",
+        "artist": "Lord of Lu",
+        "style_label": "Fine Line · 4h sesión",
+        "year": "2025",
+        "caption": "FINE LINE / LORD OF LU · BRAZO · SESIÓN DE 4 HORAS — MICRODETALLE BOTÁNICO Y ACENTO ROJO"
+      },
+      {
+        "image": "assets/images/tattoo-04.jpg",
+        "alt": "Tatuaje de realismo en blanco y negro de águila, cruz y reloj romano en hombro",
+        "title": "Águila y reloj",
+        "category": "realismo",
+        "artist": "Lord of Lu",
+        "style_label": "Realismo · 5h sesión",
+        "year": "2025",
+        "caption": "REALISMO / LORD OF LU · HOMBRO · SESIÓN DE 5 HORAS — SOMBRAS EN NEGRO Y GRIS"
+      },
+      {
+        "image": "assets/images/tattoo-05.jpg",
+        "alt": "Tatuaje blackwork anime de Goku Super Saiyajin y dragón Shenlong en brazo",
+        "title": "Goku y Shenlong",
+        "category": "blackwork",
+        "artist": "Lord of Lu",
+        "style_label": "Blackwork · Anime",
+        "year": "2025",
+        "caption": "BLACKWORK / LORD OF LU · BRAZO COMPLETO · ANIME — LÍNEA LIMPIA Y PUNTILLISMO"
+      }
+    ]
+  },
+  "artist": {
+    "role_eyebrow": "Artista residente",
+    "name": "Lord of Lu",
+    "specialty": "Realismo, Blackwork & Fine Line",
+    "image": "assets/images/artist-01.jpg",
+    "alt": "Lord of Lu, tatuador residente en Novelda, Alicante"
+  },
+  "showcase": {
+    "eyebrow": "Archivo técnico · Sin filtros",
+    "heading": "Piezas en detalle",
+    "items": [
+      {
+        "image": "assets/images/tattoo-06.jpg",
+        "alt": "Tatuaje microrealismo narrativo de escena familiar y raíces en antebrazo",
+        "tab_title": "Escena familiar y raíces",
+        "tab_subtitle": "Fine Line · Microrealismo",
+        "stage_title": "Composición narrativa en antebrazo",
+        "desc": "Pieza personalizada que integra paisaje al amanecer, retrato familiar y detalles simbólicos con aguja fina 3RL para lograr transiciones suaves.",
+        "artist": "Lord of Lu",
+        "zone": "Antebrazo",
+        "duration": "5 horas · 1 sesión",
+        "style": "Fine Line"
+      },
+      {
+        "image": "assets/images/tattoo-07.jpg",
+        "alt": "Tatuaje de realismo en grises de guerrero espartano con yelmo y armadura en hombro",
+        "tab_title": "Guerrero espartano",
+        "tab_subtitle": "Realismo · Hombro",
+        "stage_title": "Guerrero espartano en grises",
+        "desc": "Volumen anatómico adaptado al deltoides con texturas metálicas en yelmo y coraza, trabajado en escala de grises de alto contraste.",
+        "artist": "Lord of Lu",
+        "zone": "Hombro y bíceps",
+        "duration": "6 horas · 1 sesión",
+        "style": "Realismo"
+      },
+      {
+        "image": "assets/images/tattoo-08.jpg",
+        "alt": "Manga completa de realismo grecorromano con busto clásico, templo y navío en brazo",
+        "tab_title": "Manga grecorromana",
+        "tab_subtitle": "Realismo · Brazo completo",
+        "stage_title": "Manga clásica grecorromana",
+        "desc": "Proyecto integral de brazo completo que enlaza busto laureado, arquitectura clásica y navío sobre oleaje mediante atmósferas continuas.",
+        "artist": "Lord of Lu",
+        "zone": "Brazo completo",
+        "duration": "Varias sesiones",
+        "style": "Realismo"
+      },
+      {
+        "image": "assets/images/tattoo-09.jpg",
+        "alt": "Tatuaje de realismo de leona en la sabana africana con acacia al fondo en antebrazo",
+        "tab_title": "Leona en la sabana",
+        "tab_subtitle": "Realismo · Antebrazo",
+        "stage_title": "Leona y paisaje de sabana",
+        "desc": "Retrato animalista en negro y gris con enfoque en la mirada, textura del pelaje y profundidad de campo hacia el horizonte africano.",
+        "artist": "Lord of Lu",
+        "zone": "Antebrazo",
+        "duration": "5 horas · 1 sesión",
+        "style": "Realismo"
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Clientes que confían en nuestra tinta.",
+    "subtitle": "Opiniones sobre el trato cercano, la higiene de las cabinas y el nivel de detalle en cada pieza.",
+    "items": [
+      {
+        "quote": "\"Vine a por una manga de realismo grecorromano y el nivel de detalle y sombras superó cualquier expectativa.\"",
+        "detail": "Estudio impecable en Novelda, material abierto delante de mí y asesoramiento total con la composición.",
+        "author": "Alejandro Martínez",
+        "initials": "AM",
+        "style": "Realismo"
+      },
+      {
+        "quote": "\"Me tatué una pieza de anime en blackwork y el trazo quedó limpio desde el primer día hasta curar.\"",
+        "detail": "Muy buen ambiente, sin prisas y cuidando cada línea para que encajara perfecto en el brazo.",
+        "author": "Sergio Navarro",
+        "initials": "SN",
+        "style": "Blackwork · Anime"
+      },
+      {
+        "quote": "\"Buscaba un diseño fino con significado personal y captó la idea a la primera con un resultado delicado.\"",
+        "detail": "Presupuesto claro por WhatsApp y seguimiento completo de las curas después de la sesión.",
+        "author": "Laura Mira",
+        "initials": "LM",
+        "style": "Fine Line"
+      },
+      {
+        "quote": "\"Era mi primer tatuaje grande en el estudio y transmite muchísima calma, limpieza y profesionalidad.\"",
+        "detail": "Te explica todo el proceso paso a paso y el resultado tras cicatrizar queda exactamente como esperas.",
+        "author": "David Seller",
+        "initials": "DS",
+        "style": "Realismo"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "¿Cómo funciona la señal para reservar cita?",
+      "answer": "Para bloquear día y hora solicitamos una señal previa que se descuenta íntegramente del precio final del tatuaje. Si necesitas cambiar la fecha, avísanos con al menos 48 horas de antelación."
+    },
+    {
+      "question": "¿Qué cuidados debo seguir después de tatuarme?",
+      "answer": "Al terminar colocamos un parche protector transpirable o film según la pieza y te entregamos las pautas de cuidado: lavado con jabón neutro, hidratación ligera, evitar sol directo, piscina o mar durante 15 días y no rascar las costras."
+    },
+    {
+      "question": "¿Cuál es la edad mínima para tatuarse?",
+      "answer": "La edad mínima en nuestro estudio es de 18 años cumplidos, presentando DNI, NIE o pasaporte en vigor el día de la sesión."
+    },
+    {
+      "question": "¿Hacéis diseños personalizados?",
+      "answer": "Sí. Trabajamos cada idea de forma personalizada adaptada a la anatomía de la zona que quieras tatuar. Escríbenos por WhatsApp con tus referencias y tamaño aproximado."
+    },
+    {
+      "question": "¿Hacéis cover-ups o arreglos de tatuajes antiguos?",
+      "answer": "Sí. Envíanos una foto nítida con luz natural del tatuaje actual por WhatsApp para valorar la mejor opción de cobertura o repaso."
+    }
+  ],
+  "triage": {
+    "styles": ["Realismo", "Blackwork", "Fine Line", "Anime", "Cover-up", "A consultar"],
+    "slots": [
+      { "label": "Flexible", "value": "Flexible", "default": true },
+      { "label": "Mañana", "value": "Mañana (10:00–14:00)", "default": false },
+      { "label": "Tarde", "value": "Tarde (16:00–20:00)", "default": false }
+    ]
+  }
+}

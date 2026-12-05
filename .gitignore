@@ -1,0 +1,14 @@
+# Mídias brutas originais (não versionar / não enviar no deploy)
+_raw/
+info.txt
+
+# Vercel / ambientes locais
+.vercel/
+.env
+.env.*
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
