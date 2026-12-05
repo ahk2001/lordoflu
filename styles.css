@@ -790,17 +790,20 @@ button {
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .hero-layer-base {
-  filter: url(#liquid-wave) brightness(1.06) contrast(1.06);
+  filter: brightness(1.06) contrast(1.06);
   animation: heroBreath 11s ease-in-out infinite alternate;
 }
 
 .hero-layer-echo {
   opacity: 0.34;
   mix-blend-mode: lighten;
-  filter: blur(7px) contrast(1.25);
+  filter: blur(5px) contrast(1.22);
   animation: heroEcho 6.5s ease-in-out infinite alternate;
 }
 
@@ -829,42 +832,40 @@ button {
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  filter: brightness(1.16) contrast(1.14) saturate(1.08);
+  filter: brightness(1.12) contrast(1.1);
   opacity: 0;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(
-    260px circle at var(--hero-px, 50%) var(--hero-py, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.85) 42%,
-    transparent 74%
-  );
-  mask-image: radial-gradient(
-    260px circle at var(--hero-px, 50%) var(--hero-py, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.85) 42%,
-    transparent 74%
-  );
   transform: scale(1.04) translateZ(0);
-  transition: opacity 0.4s var(--ease-editorial);
+  will-change: opacity;
+  transition: opacity 0.45s var(--ease-editorial);
 }
 
 .hero-spotlight {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 840px;
+  height: 840px;
+  border-radius: 50%;
   opacity: 0;
   pointer-events: none;
   mix-blend-mode: soft-light;
   background: radial-gradient(
-    480px circle at var(--hero-px, 50%) var(--hero-py, 50%),
+    circle at center,
     rgba(255, 255, 255, 0.28) 0%,
     rgba(255, 255, 255, 0.08) 40%,
-    transparent 72%
+    transparent 70%
   );
+  transform: translate3d(-9999px, -9999px, 0);
+  will-change: transform, opacity;
   transition: opacity 0.45s var(--ease-editorial);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hero.is-hovering .hero-focus-reveal,
+  .hero.is-hovering .hero-focus-reveal {
+    opacity: 0.24;
+  }
+
   .hero.is-hovering .hero-spotlight {
     opacity: 1;
   }

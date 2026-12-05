@@ -1475,28 +1475,36 @@
   const initHeroHover = () => {
     const hero = document.getElementById('hero');
     const heroBg = hero ? hero.querySelector('.hero-bg') : null;
-    if (!hero || !heroBg) return;
+    const spotlight = heroBg ? heroBg.querySelector('.hero-spotlight') : null;
+    if (!hero || !heroBg || !spotlight) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const SPOT_HALF = 420;
     let rafId = null;
     let lastX = 0;
     let lastY = 0;
+    let bgRect = heroBg.getBoundingClientRect();
+
+    const updateRect = () => {
+      bgRect = heroBg.getBoundingClientRect();
+    };
 
     const applyMove = () => {
       rafId = null;
-      const rect = hero.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      const px = (((lastX - rect.left) / rect.width) * 100).toFixed(2);
-      const py = (((lastY - rect.top) / rect.height) * 100).toFixed(2);
-
-      heroBg.style.setProperty('--hero-px', `${px}%`);
-      heroBg.style.setProperty('--hero-py', `${py}%`);
+      const x = lastX - bgRect.left - SPOT_HALF;
+      const y = lastY - bgRect.top - SPOT_HALF;
+      spotlight.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     };
+
+    window.addEventListener('resize', updateRect, { passive: true });
 
     hero.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse') return;
+      updateRect();
+      lastX = e.clientX;
+      lastY = e.clientY;
+      applyMove();
       hero.classList.add('is-hovering');
     });
 
@@ -1507,6 +1515,7 @@
         lastX = e.clientX;
         lastY = e.clientY;
         if (!hero.classList.contains('is-hovering')) {
+          updateRect();
           hero.classList.add('is-hovering');
         }
         if (rafId === null) {
