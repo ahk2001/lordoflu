@@ -119,6 +119,7 @@
     if (!lightbox) return;
 
     const imgEl = lightbox.querySelector('#lightbox-image');
+    const videoEl = lightbox.querySelector('#lightbox-video');
     const titleEl = lightbox.querySelector('#lightbox-title');
     const metaEl = lightbox.querySelector('#lightbox-meta');
     const counterEl = lightbox.querySelector('#lightbox-counter');
@@ -146,12 +147,30 @@
 
       const src = card.getAttribute('data-lightbox-src');
       const alt = card.getAttribute('data-lightbox-alt') || '';
+      const mediaType = card.getAttribute('data-lightbox-type') || 'image';
+      const poster = card.getAttribute('data-lightbox-poster') || '';
       const title = card.getAttribute('data-title') || '';
       const artist = card.getAttribute('data-artist') || '';
       const style = card.getAttribute('data-style') || '';
 
-      imgEl.src = src;
-      imgEl.alt = alt;
+      if (mediaType === 'video' && videoEl) {
+        imgEl.hidden = true;
+        imgEl.removeAttribute('src');
+        videoEl.hidden = false;
+        videoEl.poster = poster;
+        videoEl.src = src;
+        videoEl.muted = true;
+        videoEl.play().catch(() => {});
+      } else {
+        if (videoEl) {
+          videoEl.pause();
+          videoEl.hidden = true;
+          videoEl.removeAttribute('src');
+        }
+        imgEl.hidden = false;
+        imgEl.src = src;
+        imgEl.alt = alt;
+      }
       titleEl.textContent = title;
       metaEl.textContent = `${artist} · ${style}`;
       counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
@@ -182,6 +201,10 @@
     };
 
     const closeLightbox = () => {
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+      }
       lightbox.classList.remove('is-open');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -234,6 +257,43 @@
       },
       { passive: true }
     );
+  };
+
+  /* ------------------------------------------------------------------------
+     3b. Autoplay inteligente dos vídeos da 2ª dobra ao entrar na viewport
+     ------------------------------------------------------------------------ */
+  const initBandVideos = () => {
+    const videos = Array.from(document.querySelectorAll('.tattoo-band-video'));
+    if (!videos.length) return;
+
+    const tryPlay = (video) => {
+      video.muted = true;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach(tryPlay);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            tryPlay(video);
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: '120px 0px' }
+    );
+
+    videos.forEach((video) => observer.observe(video));
   };
 
   /* ------------------------------------------------------------------------
@@ -1472,6 +1532,7 @@
     initArtistParallax();
     initPortfolioFilters();
     initLightbox();
+    initBandVideos();
     initShowcase();
     initFaqAccordion();
     initLegalModal();
