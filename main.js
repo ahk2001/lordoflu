@@ -107,197 +107,13 @@
           const shouldShow = selected === 'all' || category === selected;
           card.classList.toggle('is-hidden', !shouldShow);
         });
+        window.dispatchEvent(new CustomEvent('portfolio:filter'));
       });
     });
   };
 
   /* ------------------------------------------------------------------------
-     3. Fullscreen Lightbox (Arrows, Keyboard, Touch Swipe, WhatsApp CTA)
-     ------------------------------------------------------------------------ */
-  const initLightbox = () => {
-    const lightbox = document.getElementById('lightbox');
-    if (!lightbox) return;
-
-    const imgEl = lightbox.querySelector('#lightbox-image');
-    const videoEl = lightbox.querySelector('#lightbox-video');
-    const titleEl = lightbox.querySelector('#lightbox-title');
-    const metaEl = lightbox.querySelector('#lightbox-meta');
-    const counterEl = lightbox.querySelector('#lightbox-counter');
-    const whatsappEl = lightbox.querySelector('#lightbox-whatsapp');
-    const closeBtn = lightbox.querySelector('#lightbox-close');
-    const prevBtn = lightbox.querySelector('#lightbox-prev');
-    const nextBtn = lightbox.querySelector('#lightbox-next');
-    const stageEl = lightbox.querySelector('#lightbox-stage');
-
-    const getVisibleCards = () =>
-      Array.from(document.querySelectorAll('.tattoo-card[data-lightbox-src]')).filter(
-        (card) => !card.classList.contains('is-hidden')
-      );
-
-    let activeIndex = 0;
-    let lastFocused = null;
-    let touchStartX = 0;
-
-    const renderSlide = (index) => {
-      const cards = getVisibleCards();
-      if (!cards.length) return;
-
-      activeIndex = (index + cards.length) % cards.length;
-      const card = cards[activeIndex];
-
-      const src = card.getAttribute('data-lightbox-src');
-      const alt = card.getAttribute('data-lightbox-alt') || '';
-      const mediaType = card.getAttribute('data-lightbox-type') || 'image';
-      const poster = card.getAttribute('data-lightbox-poster') || '';
-      const title = card.getAttribute('data-title') || '';
-      const artist = card.getAttribute('data-artist') || '';
-      const style = card.getAttribute('data-style') || '';
-
-      if (mediaType === 'video' && videoEl) {
-        imgEl.hidden = true;
-        imgEl.removeAttribute('src');
-        videoEl.hidden = false;
-        videoEl.poster = poster;
-        videoEl.src = src;
-        videoEl.muted = true;
-        videoEl.play().catch(() => {});
-      } else {
-        if (videoEl) {
-          videoEl.pause();
-          videoEl.hidden = true;
-          videoEl.removeAttribute('src');
-        }
-        imgEl.hidden = false;
-        imgEl.src = src;
-        imgEl.alt = alt;
-      }
-      titleEl.textContent = title;
-      metaEl.textContent = `${artist} · ${style}`;
-      counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
-        cards.length
-      ).padStart(2, '0')}`;
-
-      const msg = encodeURIComponent(
-        `Hola ${STUDIO_NAME}, quiero algo similar a "${title}" (${style}) de ${artist}.`
-      );
-      whatsappEl.href = `https://wa.me/${STUDIO_WHATSAPP}?text=${msg}`;
-      whatsappEl.setAttribute('data-ref-title', title);
-      whatsappEl.setAttribute('data-ref-artist', artist);
-      whatsappEl.setAttribute('data-ref-style', style.split('·')[0].trim());
-      whatsappEl.setAttribute('data-ref-zone', '');
-    };
-
-    const openLightbox = (triggerCard) => {
-      const cards = getVisibleCards();
-      const index = cards.indexOf(triggerCard);
-      if (index === -1) return;
-
-      lastFocused = document.activeElement;
-      renderSlide(index);
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      closeBtn.focus();
-    };
-
-    const closeLightbox = () => {
-      if (videoEl) {
-        videoEl.pause();
-        videoEl.removeAttribute('src');
-      }
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (lastFocused && typeof lastFocused.focus === 'function') {
-        lastFocused.focus();
-      }
-    };
-
-    document.addEventListener('click', (event) => {
-      const card = event.target.closest('.tattoo-card[data-lightbox-src]');
-      if (card) {
-        openLightbox(card);
-      }
-    });
-
-    closeBtn.addEventListener('click', closeLightbox);
-    prevBtn.addEventListener('click', () => renderSlide(activeIndex - 1));
-    nextBtn.addEventListener('click', () => renderSlide(activeIndex + 1));
-
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === stageEl || event.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (!lightbox.classList.contains('is-open')) return;
-      const triageModal = document.getElementById('triage-modal');
-      if (triageModal && triageModal.classList.contains('is-open')) return;
-      if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'ArrowLeft') renderSlide(activeIndex - 1);
-      if (event.key === 'ArrowRight') renderSlide(activeIndex + 1);
-    });
-
-    stageEl.addEventListener(
-      'touchstart',
-      (event) => {
-        touchStartX = event.changedTouches[0].clientX;
-      },
-      { passive: true }
-    );
-
-    stageEl.addEventListener(
-      'touchend',
-      (event) => {
-        const deltaX = event.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(deltaX) > 48) {
-          renderSlide(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
-        }
-      },
-      { passive: true }
-    );
-  };
-
-  /* ------------------------------------------------------------------------
-     3b. Autoplay inteligente dos vídeos da 2ª dobra ao entrar na viewport
-     ------------------------------------------------------------------------ */
-  const initBandVideos = () => {
-    const videos = Array.from(document.querySelectorAll('.tattoo-band-video'));
-    if (!videos.length) return;
-
-    const tryPlay = (video) => {
-      video.muted = true;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {});
-      }
-    };
-
-    if (!('IntersectionObserver' in window)) {
-      videos.forEach(tryPlay);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
-          if (entry.isIntersecting) {
-            tryPlay(video);
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: '120px 0px' }
-    );
-
-    videos.forEach((video) => observer.observe(video));
-  };
-
-  /* ------------------------------------------------------------------------
-     4. Featured Pieces Split Showcase
+     3. Featured Pieces Split Showcase
      ------------------------------------------------------------------------ */
   const initShowcase = () => {
     const items = Array.from(document.querySelectorAll('.showcase-item[data-showcase-src]'));
@@ -1199,9 +1015,7 @@
       closeCalendar();
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
-      const lightbox = document.getElementById('lightbox');
-      const lightboxOpen = lightbox && lightbox.classList.contains('is-open');
-      document.body.style.overflow = lightboxOpen ? 'hidden' : '';
+      document.body.style.overflow = '';
       if (lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus();
       }
@@ -1560,6 +1374,194 @@
     });
   };
 
+  /* ------------------------------------------------------------------------
+     2b. Portfolio Videos (Lazy Preload + Autoplay + Safari Inline Play Button)
+     ------------------------------------------------------------------------ */
+  const initPortfolioVideos = () => {
+    const bands = Array.from(document.querySelectorAll('.tattoo-band'));
+    const videos = bands
+      .map((band) => {
+        const video = band.querySelector('video.tattoo-band-video');
+        if (!video) return null;
+        return {
+          band,
+          video,
+          mediaBox: video.parentElement,
+          blockedOnScroll: false
+        };
+      })
+      .filter(Boolean);
+
+    if (!videos.length) return;
+
+    const ensureVideoFlags = (video) => {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.setAttribute('autoplay', '');
+    };
+
+    const setPlayBlocked = (entry, blocked) => {
+      entry.blockedOnScroll = blocked;
+      if (entry.mediaBox) {
+        entry.mediaBox.classList.toggle('is-play-blocked', blocked);
+      }
+    };
+
+    const attemptPlay = (entry, fromUserGesture = false) => {
+      const { video } = entry;
+      ensureVideoFlags(video);
+      if (video.preload !== 'auto') {
+        video.preload = 'auto';
+      }
+      if (!video.paused) {
+        setPlayBlocked(entry, false);
+        return;
+      }
+      if (entry.blockedOnScroll && !fromUserGesture) return;
+
+      const p = video.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          setPlayBlocked(entry, false);
+        }).catch((err) => {
+          if (video.dataset.shouldPlay !== '1') return;
+          if (err && err.name === 'NotAllowedError') {
+            setPlayBlocked(entry, true);
+          }
+        });
+      }
+    };
+
+    videos.forEach((entry) => {
+      const { video, mediaBox } = entry;
+      ensureVideoFlags(video);
+
+      const onReady = () => {
+        if (video.dataset.shouldPlay === '1' && video.paused && !entry.blockedOnScroll) {
+          attemptPlay(entry);
+        }
+      };
+
+      video.addEventListener('loadeddata', onReady);
+      video.addEventListener('canplay', onReady);
+      video.addEventListener('playing', () => {
+        setPlayBlocked(entry, false);
+      });
+
+      if (mediaBox) {
+        mediaBox.addEventListener('click', (event) => {
+          if (!video.paused) return;
+          event.preventDefault();
+          event.stopPropagation();
+          video.dataset.shouldPlay = '1';
+          attemptPlay(entry, true);
+        });
+      }
+    });
+
+    const hydrateVideo = (video) => {
+      if (video.dataset.hydrated === '1') return;
+      ensureVideoFlags(video);
+      video.preload = 'auto';
+      video.dataset.hydrated = '1';
+    };
+
+    let rafId = null;
+
+    const syncVisibleVideos = () => {
+      rafId = null;
+      const vh = window.innerHeight || 900;
+
+      if (document.hidden) {
+        videos.forEach((entry) => {
+          entry.video.dataset.shouldPlay = '0';
+          setPlayBlocked(entry, false);
+          if (!entry.video.paused) entry.video.pause();
+        });
+        return;
+      }
+
+      videos.forEach((entry, idx) => {
+        const { band, video } = entry;
+        if (band.classList.contains('is-hidden')) {
+          video.dataset.shouldPlay = '0';
+          setPlayBlocked(entry, false);
+          if (!video.paused) video.pause();
+          return;
+        }
+
+        const rect = band.getBoundingClientRect();
+        const isOnScreen = rect.bottom > vh * 0.12 && rect.top < vh * 0.88;
+
+        // With position:sticky bands, pause covered bands once the next band occupies the viewport
+        let coveredByNext = false;
+        const nextEntry = videos[idx + 1];
+        if (nextEntry && !nextEntry.band.classList.contains('is-hidden')) {
+          const nextRect = nextEntry.band.getBoundingClientRect();
+          if (nextRect.top <= vh * 0.14) {
+            coveredByNext = true;
+          }
+        }
+
+        const shouldPlay = isOnScreen && !coveredByNext;
+        video.dataset.shouldPlay = shouldPlay ? '1' : '0';
+
+        if (shouldPlay || (rect.top < vh * 1.9 && rect.bottom > -vh * 0.6)) {
+          hydrateVideo(video);
+        }
+
+        if (shouldPlay) {
+          attemptPlay(entry);
+        } else {
+          setPlayBlocked(entry, false);
+          if (!video.paused) video.pause();
+        }
+      });
+    };
+
+    const scheduleSync = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(syncVisibleVideos);
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const preloadObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const v = entry.target.querySelector('video.tattoo-band-video');
+            if (v) hydrateVideo(v);
+            preloadObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '900px 0px' }
+      );
+
+      const playObserver = new IntersectionObserver(scheduleSync, {
+        threshold: [0, 0.15, 0.45]
+      });
+
+      videos.forEach(({ band }) => {
+        preloadObserver.observe(band);
+        playObserver.observe(band);
+      });
+    }
+
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    document.addEventListener('visibilitychange', scheduleSync);
+    window.addEventListener('portfolio:filter', syncVisibleVideos);
+
+    scheduleSync();
+  };
+
   const boot = () => {
     resetScrollToHome();
     initWhatsAppTriage();
@@ -1570,8 +1572,7 @@
     initScrollReveal();
     initArtistParallax();
     initPortfolioFilters();
-    initLightbox();
-    initBandVideos();
+    initPortfolioVideos();
     initShowcase();
     initFaqAccordion();
     initLegalModal();
