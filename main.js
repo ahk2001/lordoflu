@@ -405,7 +405,8 @@
       const available = bottomBar.clientWidth;
       const measured = textEl.offsetWidth;
       if (measured > 0 && available > 0) {
-        const fittedSize = Math.max(24, Math.floor((available / measured) * 100));
+        const mobileScale = window.innerWidth < 768 ? 0.84 : 1;
+        const fittedSize = Math.max(24, Math.floor((available / measured) * 100 * mobileScale));
         title.style.fontSize = `${fittedSize}px`;
       }
       computeTriggerY();
